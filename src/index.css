@@ -97,3 +97,98 @@ body {
 [data-theme="dark"] .border {
   border-color: var(--border) !important;
 }
+
+
+/* =================================
+   HOMEPAGE LIGHT / DARK THEME
+================================= */
+
+.home-page {
+  background: var(--background);
+  color: var(--dark-text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.home-page .home-title {
+  color: var(--dark-text);
+}
+
+.home-page .home-description {
+  color: var(--secondary-text);
+}
+
+.home-page .home-card {
+  background: var(--white);
+  color: var(--dark-text);
+  border: 1px solid var(--border);
+}
+
+.home-page .home-muted {
+  color: var(--secondary-text);
+}
+
+.home-page .home-accent {
+  background: var(--light-purple);
+  color: var(--primary);
+}
+
+.home-page .home-outline {
+  color: var(--dark-text);
+  border-color: var(--border);
+  background: transparent;
+}
+
+.home-page .home-outline:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.home-page .home-event-image {
+  object-fit: cover;
+}
+
+.home-page .home-upcoming {
+  background: var(--white);
+  color: var(--dark-text);
+}
+
+.home-page .card {
+  background-color: var(--white);
+  color: var(--dark-text);
+  border-color: var(--border);
+}
+
+.home-page .card h5,
+.home-page .card h6 {
+  color: var(--dark-text);
+}
+
+.home-page .card p {
+  color: var(--secondary-text);
+}
+
+.home-page .btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.home-page .btn-outline-primary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.home-page .home-hero-image {
+  object-fit: cover;
+}
+
+.home-page .home-promo {
+  background: linear-gradient(120deg, #6D28D9, #11152E);
+  color: #fff;
+}
+
+[data-theme="dark"] .home-page .shadow-sm,
+[data-theme="dark"] .home-page .shadow {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
