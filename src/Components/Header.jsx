@@ -29,7 +29,7 @@ function Header() {
           />
 
           <span className="fw-bold fs-4">
-            <span style={{ color: 'var(--navy)' }}>Campus</span>
+            <span style={{ color: 'var(--dark-text)' }}>Campus</span>
             <span style={{ color: 'var(--primary)' }}>Events</span>
           </span>
         </Link>
@@ -57,7 +57,7 @@ function Header() {
                   style={{
                     color: location.pathname === link.path
                       ? 'var(--primary)'
-                      : 'var(--navy)'
+                      : 'var(--dark-text)'
                   }}
                   onClick={() => setMenuOpen(false)}
                 >
@@ -73,6 +73,7 @@ function Header() {
                 className="btn text-white rounded-pill px-4 py-2 fw-semibold"
                 style={{
                   backgroundColor: 'var(--primary)',
+                  color: '#FFFFFF',
                   border: 'none'
                 }}
                 onClick={() => setMenuOpen(false)}
