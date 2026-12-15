@@ -1,0 +1,31 @@
+:root {
+  /* Primary Colors */
+  --primary: #6D28D9;
+  --primary-hover: #5B21B6;
+  --navy: #11152E;
+  --gold: #F5B82E;
+
+  /* Background Colors */
+  --background: #F8F7FC;
+  --white: #FFFFFF;
+  --light-purple: #EDE9FE;
+  --lavender: #C4B5FD;
+
+  /* Text Colors */
+  --dark-text: #17172F;
+  --secondary-text: #64748B;
+  --border: #E2E0EF;
+
+  /* Status Colors */
+  --approved: #16A34A;
+  --pending: #F59E0B;
+  --rejected: #DC2626;
+  --published: #2563EB;
+}
+
+/* Global Styles */
+body {
+  background-color: var(--background);
+  color: var(--dark-text);
+  font-family: 'Poppins', sans-serif;
+}
