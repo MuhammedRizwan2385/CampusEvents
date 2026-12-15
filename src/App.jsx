@@ -8,6 +8,8 @@ import RegistrationStatus from './Pages/RegistrationStatus'
 import Adminlogin from './Admin/Pages/Adminlogin'
 import Dashboard from './Admin/Pages/Dashboard'
 import ManageEvents from './Admin/Pages/ManageEvents'
+import { Route, Routes } from 'react-router-dom'
+
 
 
 
