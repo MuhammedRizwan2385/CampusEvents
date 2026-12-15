@@ -29,3 +29,71 @@ body {
   color: var(--dark-text);
   font-family: 'Poppins', sans-serif;
 }
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --navy: #F8FAFC;
+  --gold: #F5B82E;
+
+  --background: #11152E;
+  --white: #1C2240;
+  --light-purple: #292044;
+  --lavender: #8B5CF6;
+
+  --dark-text: #F8FAFC;
+  --secondary-text: #B7B9CA;
+  --border: #343B5C;
+
+  --approved: #22C55E;
+  --pending: #FBBF24;
+  --rejected: #F87171;
+  --published: #60A5FA;
+}
+
+/* Global Theme Styles */
+body {
+  background-color: var(--background);
+  color: var(--dark-text);
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.card,
+.table,
+.form-control,
+.form-select {
+  color: var(--dark-text);
+}
+
+.card {
+  background-color: var(--white);
+  border-color: var(--border);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--white);
+  border-color: var(--border);
+}
+
+.form-control::placeholder {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--dark-text) !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--white) !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--secondary-text) !important;
+}
+
+[data-theme="dark"] .border {
+  border-color: var(--border) !important;
+}
