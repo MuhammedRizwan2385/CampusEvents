@@ -9,7 +9,7 @@ function Dashboard() {
     <>
       <Container
         fluid
-        className="p-3"
+        className=""
         style={{
           backgroundColor: "#F4F3FA",
           minHeight: "100vh",
@@ -17,12 +17,12 @@ function Dashboard() {
         }}
       >
         <Row
-          className="bg-white rounded-4 shadow-sm overflow-hidden"
+          className="bg-white rounded-3 shadow-sm overflow-hidden"
           style={{ minHeight: "95vh" }}
         >
 
           {/* SIDEBAR */}
-          <div>
+          <Col md={2} className="p-0">
             {/* Mobile Hamburger Button */}
             <button
               className="btn btn-dark d-md-none m-2"
@@ -34,9 +34,10 @@ function Dashboard() {
             </button>
 
             <Sidebar />
+            </Col>
 
             {/* MAIN CONTENT */}
-            <Col md={10} className="p-4">
+            <Col md={10} className="p-5">
 
               {/* HEADER */}
               <Row className="align-items-center mb-4">
@@ -347,7 +348,7 @@ function Dashboard() {
               </Row>
 
             </Col>
-          </div>
+          
 
 
 
