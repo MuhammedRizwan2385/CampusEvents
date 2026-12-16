@@ -13,6 +13,7 @@ import {
     FaChalkboardTeacher,
     FaUsers
 } from 'react-icons/fa'
+import Footer from '../Components/Footer'
 
 function Events() {
 
@@ -300,6 +301,7 @@ function Events() {
 
                 </div>
             </div>
+            <Footer/>
         </>
     )
 }
