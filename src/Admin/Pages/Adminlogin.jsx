@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { FaGraduationCap } from 'react-icons/fa';
 import { MdOutlineEmail } from 'react-icons/md';
 import { FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 
 
 
@@ -215,7 +216,7 @@ function Adminlogin() {
                 border: 'none',
               }}
             >
-              Login
+              <Link to={'/admin/dashboard'} style={{textDecoration:'none',color:'white'}}>Login</Link>
             </button>
           </form>
         </div>
