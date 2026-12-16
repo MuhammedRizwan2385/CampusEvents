@@ -13,6 +13,7 @@ import {
     FaHandshake,
     FaStar
 } from 'react-icons/fa'
+import Footer from '../Components/Footer'
 
 function About() {
 
@@ -472,6 +473,7 @@ function About() {
                 </section>
 
             </div>
+            <Footer/>
         </>
     )
 }

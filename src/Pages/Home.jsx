@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa";
 
 import Header from "../Components/Header";
+import Footer from "../Components/Footer";
 
 const events = [
   {
@@ -650,7 +651,7 @@ function Home() {
           </div>
         </Container>
       </section>
-
+      <Footer/>
     </div>
   );
 }
