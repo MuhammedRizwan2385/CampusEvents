@@ -275,7 +275,7 @@ function Events() {
                                             </div>
 
                                             <Link
-                                                to={`/eventdetails?id=${event.id}`}
+                                                to={`/events/:{event.id}`}
                                                 className="btn w-100 rounded-pill fw-semibold text-white"
                                                 style={{ backgroundColor: 'var(--primary)' }}
                                             >

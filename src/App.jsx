@@ -21,7 +21,7 @@ function App() {
       <Routes>
         {/* common routes */}
         <Route path="/" element={<Home/>}/>
-        <Route path="/eventdetails" element={<EventDetails/>}/>
+        <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/about" element={<About/>}/>
         <Route path="/events" element={<Events/>}/>
         <Route path="/registrationstatus" element={< RegistrationStatus/>}/>
@@ -31,7 +31,7 @@ function App() {
         {/* Admin */}
         <Route path='/admin/dashboard' element={<Dashboard/>}/>
         <Route path='/admin/login' element={<Adminlogin/>}/>
-        <Route path='/admin/manageevents' element={<ManageEvents/>}/>
+        <Route path='/admin/manageevents/:id' element={<ManageEvents/>}/>
 
 
         
