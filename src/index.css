@@ -99,6 +99,7 @@ body {
 }
 
 
+
 /* =================================
    HOMEPAGE LIGHT / DARK THEME
 ================================= */
@@ -154,10 +155,211 @@ body {
 }
 
 .home-page .card {
+
+/* sidebar responsiveness */
+/* Desktop Sidebar */
+.sidebar-wrapper {
+  width: 250px;
+  flex: 0 0 250px;
+}
+
+.CampusEvents-sidebar {
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1050;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Mobile Sidebar */
+@media (max-width: 767.98px) {
+
+  .sidebar-wrapper {
+    width: 0;
+    flex: 0 0 0;
+  }
+
+  .CampusEvents-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1050;
+    background: white;
+  }
+
+  body.CampusEvents-sidebar-open .CampusEvents-sidebar {
+    transform: translateX(0);
+  }
+
+  body.CampusEvents-sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+}
+
+/* eventdetails css */
+
+.event-details-page {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--background);
+  color: var(--dark-text);
+}
+
+.event-info-card,
+.event-tabs-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.event-poster {
+  width: 200px;
+  height: 275px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--light-purple);
+}
+
+.event-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  text-align: center;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.event-category {
+  display: inline-block;
+  background: var(--light-purple);
+  color: var(--primary);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-meta div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-meta svg {
+  color: var(--primary);
+}
+
+/* Apply Button */
+.apply-btn,
+.submit-registration-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-weight: 600;
+}
+
+.apply-btn:hover,
+.submit-registration-btn:hover {
+  background: var(--primary-hover);
+}
+
+.apply-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tabs */
+.event-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.event-tabs button {
+  background: none;
+  border: none;
+  padding: 12px;
+  color: var(--secondary-text);
+  font-weight: 500;
+}
+
+.event-tabs button.active {
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary);
+}
+
+.eligibility-box {
+  background: var(--light-purple);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* Registration Modal */
+.registration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.registration-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  color: var(--dark-text);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.registration-modal .form-control,
+.registration-modal .form-select {
+
   background-color: var(--white);
   color: var(--dark-text);
   border-color: var(--border);
 }
+
 
 .home-page .card h5,
 .home-page .card h6 {
@@ -192,3 +394,37 @@ body {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
 }
 
+
+.modal-close {
+  border: none;
+  background: none;
+  color: var(--secondary-text);
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .event-details-page {
+    padding: 12px;
+  }
+
+  .event-poster {
+    width: 100%;
+    height: 230px;
+  }
+
+  .registration-modal {
+    padding: 18px;
+    max-height: 95vh;
+  }
+
+  .event-tabs {
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .event-tabs button {
+    white-space: nowrap;
+  }
+}
+}

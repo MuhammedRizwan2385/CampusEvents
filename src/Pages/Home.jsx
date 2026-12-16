@@ -650,6 +650,7 @@ function Home() {
           </div>
         </Container>
       </section>
+
     </div>
   );
 }
