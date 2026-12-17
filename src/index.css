@@ -494,3 +494,34 @@ body {
   }
 }
 
+/* DASHBOARD THEME */
+.dashboard-page .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--dark-text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: var(--light-purple);
+  --bs-table-hover-color: var(--dark-text);
+}
+
+.dashboard-page .btn-light {
+  --bs-btn-bg: var(--light-purple);
+  --bs-btn-color: var(--dark-text);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-bg: var(--primary-hover);
+  --bs-btn-active-color: #fff;
+}
+
+[data-theme="dark"] .dashboard-page .text-secondary {
+  color: var(--secondary-text) !important;
+}
+
+[data-theme="dark"] .dashboard-page .bg-light {
+  background-color: var(--light-purple) !important;
+}
+
+[data-theme="dark"] .dashboard-page hr {
+  border-color: var(--border);
+}
