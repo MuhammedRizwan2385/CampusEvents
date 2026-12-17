@@ -1,6 +1,8 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTheme } from '../../Context/ThemeContext'
+import { FaSun, FaMoon } from "react-icons/fa";
 import {
   Container,
   Row,
@@ -27,11 +29,12 @@ import {
 import Sidebar from "../Components/Sidebar";
 
 function Dashboard() {
+  const { theme, toggleTheme } = useTheme();
   return (
     <Container
       fluid
-      className="p-0"
-      style={{ background: "#F7F8FC", minHeight: "100vh" }}
+      className="p-0 dashboard-page"
+      style={{ background: "var(--background)", color: "var(--dark-text)", minHeight: "100vh" }}
     >
       <Row className="g-0">
         <Col md={2} className="p-0">
@@ -49,7 +52,11 @@ function Dashboard() {
             </div>
 
             <div className="d-flex align-items-center gap-3">
-              <button className="btn bg-white border rounded-circle p-2">
+              <button type="button"
+                onClick={toggleTheme}
+                className="btn rounded-circle border-0"
+                style={{ width: 42, height: 42, background: "var(--light-purple)", color: "var(--primary)" }}
+                aria-label="Toggle theme">
                 <FaBell />
               </button>
 
@@ -156,8 +163,8 @@ function Dashboard() {
                       <div
                         className="rounded-3 p-3"
                         style={{
-                          background: item.bg,
-                          color: item.color,
+                          background: `${item.color}22`,
+                          color: item.color
                         }}
                       >
                         {item.icon}
