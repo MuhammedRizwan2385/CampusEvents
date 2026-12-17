@@ -106,7 +106,7 @@ function Dashboard() {
                 <Col md={4} className="text-md-end">
                   <Button
                     as={Link}
-                    to="/admin/manage-events"
+                    to="/admin/manageevents"
                     className="rounded-pill px-4 py-3 border-0 fw-semibold"
                     style={{
                       background: "#FFFFFF",
