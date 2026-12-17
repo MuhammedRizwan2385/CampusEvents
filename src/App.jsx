@@ -9,6 +9,7 @@ import Adminlogin from './Admin/Pages/Adminlogin'
 import Dashboard from './Admin/Pages/Dashboard'
 import ManageEvents from './Admin/Pages/ManageEvents'
 import { Route, Routes } from 'react-router-dom'
+import  ManageRegistrations from './Admin/Pages/ManageRegistrations'
 
 
 
@@ -31,10 +32,10 @@ function App() {
         {/* Admin */}
         <Route path='/admin/dashboard' element={<Dashboard/>}/>
         <Route path='/admin/login' element={<Adminlogin/>}/>
-        <Route path='/admin/manageevents/:id' element={<ManageEvents/>}/>
+        <Route path='/admin/manageevents' element={<ManageEvents/>}/>   
+        <Route path='/admin/registrations' element={<ManageRegistrations />}/>   
+      
 
-
-        
       </Routes>
     </>
   )
