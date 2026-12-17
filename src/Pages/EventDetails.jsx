@@ -1,7 +1,4 @@
-
-import React, { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-// import { useSelector } from 'react-redux'
+import React, { useState } from "react";
 import {
   FaGraduationCap,
   FaCalendarAlt,
@@ -9,650 +6,234 @@ import {
   FaUsers,
   FaHourglassHalf,
   FaPaperPlane,
-  FaTimes
-} from 'react-icons/fa'
-
-
+  FaTimes,
+} from "react-icons/fa";
 
 function EventDetails() {
-
-  const { id } = useParams()
-  const navigate = useNavigate()
-
-  // Get events from Redux
-
-  // const events = useSelector(
-  //   (state) => state.event?.events || state.events?.events || []
-  // )
-
-  // Find selected event
-
-  // const event = events.find(
-  //   (item) => String(item.id) === String(id)
-  // )
-
-  const [activeTab, setActiveTab] = useState('about')
-  const [showModal, setShowModal] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [message, setMessage] = useState('')
-  const [success, setSuccess] = useState(false)
-
-  const [formData, setFormData] = useState({
-    fullName: '',
-    studentId: '',
-    department: '',
-    batch: '',
-    semester: '',
-    email: '',
-    phone: ''
-  })
-
-  // Date formatting
-  const formatDate = (date) => {
-    if (!date) return 'Not specified'
-
-    const parsedDate = new Date(date)
-
-    if (Number.isNaN(parsedDate.getTime())) return date
-
-    return parsedDate.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric'
-    })
-  }
-
-  // Handle input changes
-  const handleChange = (e) => {
-    const { name, value } = e.target
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  // Open registration modal
-  const openModal = () => {
-    setMessage('')
-    setSuccess(false)
-    setShowModal(true)
-  }
-
-  // Close registration modal
-  const closeModal = () => {
-    if (submitting) return
-    setShowModal(false)
-    setMessage('')
-  }
-
-  // Submit registration
-
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault()
-
-  //   if (!event) return
-
-  //   const registeredCount = Number(event.registeredCount || 0)
-  //   const capacity = Number(event.capacity || event.maxParticipants || 0)
-
-  //   if (capacity > 0 && registeredCount >= capacity) {
-  //     setMessage('Sorry! All seats are filled.')
-  //     return
-  //   }
-
-  //   try {
-  //     setSubmitting(true)
-  //     setMessage('')
-
-  //     const registrationData = {
-  //       eventId: event.id,
-  //       eventTitle: event.title,
-  //       ...formData,
-  //       registrationDate: new Date().toISOString(),
-  //       status: 'Registered'
-  //     }
-
-  //     // Save registration in JSON Server
-
-  //     await axiosInstance.post(
-  //       'registrations',
-  //       registrationData
-  //     )
-
-  //     // Update registered count
-  //     await axiosInstance.patch(
-  //       `events/${event.id}`,
-  //       {
-  //         registeredCount: registeredCount + 1
-  //       }
-  //     )
-
-  //     setSuccess(true)
-  //     setMessage('Registration successful!')
-
-  //     setFormData({
-  //       fullName: '',
-  //       studentId: '',
-  //       department: '',
-  //       batch: '',
-  //       semester: '',
-  //       email: '',
-  //       phone: ''
-  //     })
-
-  //   } catch (error) {
-  //     console.error('Registration error:', error)
-  //     setMessage('Something went wrong. Please try again.')
-  //   } finally {
-  //     setSubmitting(false)
-  //   }
-  // }
-
-  
-  // Event not found
-  if (!event) {
-    return (
-      <div className="container py-5 text-center">
-        <h3>Event Not Found</h3>
-        <p className="text-muted">
-          The event may have been removed or is unavailable.
-        </p>
-
-        <button
-          className="btn btn-primary"
-          onClick={() => navigate('/events')}
-        >
-          Back to Events
-        </button>
-      </div>
-    )
-  }
-
-  const poster = event.poster || event.imageUrl || event.image
-
-  const capacity = Number(
-    event.capacity || event.maxParticipants || 0
-  )
-
-  const registeredCount = Number(event.registeredCount || 0)
-
-  const availableSeats = Math.max(
-    0,
-    capacity - registeredCount
-  )
-
-  const isFull = capacity > 0 && availableSeats === 0
+  const [showModal, setShowModal] = useState(false);
 
   return (
     <div className="event-details-page">
-
       <div className="container-fluid">
-
-        {/* Event Information Card */}
+        {/* EVENT INFORMATION CARD */}
         <div className="event-info-card">
-
           <div className="row g-4 align-items-center">
-
-            {/* Event Poster */}
+            {/* EVENT POSTER */}
             <div className="col-12 col-md-auto">
-
               <div className="event-poster">
-
-                {poster ? (
-                  <img
-                    src={poster}
-                    alt={event.title}
-                  />
-                ) : (
-                  <div className="poster-placeholder">
-                    <FaGraduationCap size={45} />
-                    <h4>{event.title}</h4>
-                  </div>
-                )}
-
+                <div className="poster-placeholder">
+                  <FaGraduationCap size={45} />
+                </div>
               </div>
-
             </div>
 
-            {/* Event Information */}
+            {/* EVENT INFORMATION */}
             <div className="col">
+              <span className="event-category">Category</span>
 
-              <span className="event-category">
-                {event.category || 'General'}
-              </span>
-
-              <h2 className="fw-bold mt-3">
-                {event.title}
-              </h2>
+              <h2 className="fw-bold mt-3">Event Title</h2>
 
               <p className="mb-3">
                 Organized by <br />
-                <strong>
-                  {event.organizer || 'College Administration'}
-                </strong>
+                <strong>Organizer Name</strong>
               </p>
 
               <p className="text-muted">
-                {event.description}
+                Event description will be displayed here.
               </p>
 
-              {/* Event Meta Information */}
+              {/* EVENT META */}
               <div className="event-meta">
-
                 <div>
                   <FaCalendarAlt />
-                  <span>{formatDate(event.date)}</span>
+                  <span>Event Date</span>
                 </div>
 
                 <div>
                   <FaMapMarkerAlt />
-                  <span>
-                    {event.venue || 'Venue not specified'}
-                  </span>
+                  <span>Event Venue</span>
                 </div>
 
                 <div>
                   <FaUsers />
-                  <span>
-                    Max Participants: {capacity || 'Not specified'}
-                  </span>
+                  <span>Maximum Participants</span>
                 </div>
 
                 <div>
                   <FaHourglassHalf />
-                  <span>
-                    Registration Deadline: {
-                      formatDate(event.registrationDeadline)
-                    }
-                  </span>
+                  <span>Registration Deadline</span>
                 </div>
-
               </div>
-
             </div>
-
           </div>
 
-          {/* Apply Button */}
+          {/* APPLY BUTTON */}
           <div className="text-center mt-4">
-
-            <button
-              className="apply-btn"
-              onClick={openModal}
-              disabled={isFull}
-            >
+            <button className="apply-btn" onClick={() => setShowModal(true)}>
               <FaPaperPlane className="me-2" />
-              {isFull ? 'Registration Full' : 'Apply Now'}
+              Apply Now
             </button>
 
             <p className="text-muted small mt-2 mb-0">
-              {capacity
-                ? `${availableSeats} seats available`
-                : 'Registration available'}
+              Registration Information
             </p>
-
           </div>
-
         </div>
 
-        {/* Event Tabs */}
+        {/* EVENT TABS - DESIGN ONLY */}
         <div className="event-tabs-card">
-
           <div className="event-tabs">
+            <button className="active">About Event</button>
 
-            <button
-              className={activeTab === 'about' ? 'active' : ''}
-              onClick={() => setActiveTab('about')}
-            >
-              About Event
-            </button>
+            <button>Rules</button>
 
-            <button
-              className={activeTab === 'rules' ? 'active' : ''}
-              onClick={() => setActiveTab('rules')}
-            >
-              Rules
-            </button>
-
-            <button
-              className={activeTab === 'contact' ? 'active' : ''}
-              onClick={() => setActiveTab('contact')}
-            >
-              Contact
-            </button>
-
+            <button>Contact</button>
           </div>
 
           <div className="tab-content">
+            <div className="row g-4">
+              <div className="col-md-7">
+                <h5 className="fw-bold">Event Description</h5>
 
-            {/* About Event */}
-            {activeTab === 'about' && (
+                <p>Event description will be displayed here.</p>
+              </div>
 
-              <div className="row g-4">
+              <div className="col-md-5">
+                <div className="eligibility-box">
+                  <h5 className="fw-bold mb-3">Eligibility</h5>
 
-                <div className="col-md-7">
-
-                  <h5 className="fw-bold">
-                    Event Description
-                  </h5>
-
-                  <p>{event.description}</p>
-
+                  <p>Eligibility information</p>
+                  <p>Participation information</p>
+                  <p>Requirements information</p>
                 </div>
-
-                <div className="col-md-5">
-
-                  <div className="eligibility-box">
-
-                    <h5 className="fw-bold mb-3">
-                      Eligibility
-                    </h5>
-
-                    <p>✓ Open to eligible college students.</p>
-                    <p>✓ Individual or team participation.</p>
-                    <p>✓ Valid college ID required.</p>
-
-                  </div>
-
-                </div>
-
               </div>
-
-            )}
-
-            {/* Rules */}
-            {activeTab === 'rules' && (
-
-              <div>
-
-                <h5 className="fw-bold mb-3">
-                  Event Rules
-                </h5>
-
-                {Array.isArray(event.rules) && event.rules.length > 0 ? (
-
-                  <ul>
-                    {event.rules.map((rule, index) => (
-                      <li key={index} className="mb-2">
-                        {rule}
-                      </li>
-                    ))}
-                  </ul>
-
-                ) : (
-                  <p className="text-muted">
-                    No specific rules have been added yet.
-                  </p>
-                )}
-
-              </div>
-
-            )}
-
-            {/* Contact */}
-            {activeTab === 'contact' && (
-
-              <div>
-
-                <h5 className="fw-bold mb-3">
-                  Contact Information
-                </h5>
-
-                <p>
-                  <strong>Organizer:</strong>{' '}
-                  {event.organizer || 'College Administration'}
-                </p>
-
-                <p>
-                  <strong>Email:</strong>{' '}
-                  {event.contact || 'Contact information unavailable'}
-                </p>
-
-              </div>
-
-            )}
-
+            </div>
           </div>
-
         </div>
-
       </div>
 
-      {/* Registration Modal */}
+      {/* REGISTRATION MODAL */}
       {showModal && (
-
         <div
           className="registration-overlay"
-          onClick={closeModal}
+          onClick={() => setShowModal(false)}
         >
-
           <div
             className="registration-modal"
             onClick={(e) => e.stopPropagation()}
           >
-
-            {/* Modal Heading */}
+            {/* MODAL HEADING */}
             <div className="d-flex justify-content-between align-items-start mb-4">
-
               <div className="text-center flex-grow-1">
-
-                <h3 className="fw-bold">
-                  Event Registration
-                </h3>
+                <h3 className="fw-bold">Event Registration</h3>
 
                 <p className="text-muted small mb-0">
-                  Fill in your details to apply for {event.title}
+                  Complete the registration form below.
                 </p>
-
               </div>
 
               <button
                 type="button"
                 className="modal-close"
-                onClick={closeModal}
-                disabled={submitting}
+                onClick={() => setShowModal(false)}
               >
                 <FaTimes />
               </button>
-
             </div>
 
-            {/* Registration Form */}
+            {/* REGISTRATION FORM DESIGN */}
             <form>
-
               <div className="row g-3">
-
-                {/* Full Name */}
+                {/* FULL NAME */}
                 <div className="col-12 col-md-6">
-
-                  <label className="form-label fw-semibold">
-                    Full Name <span className="text-danger">*</span>
-                  </label>
+                  <label className="form-label fw-semibold">Full Name</label>
 
                   <input
                     type="text"
                     className="form-control"
-                    name="fullName"
                     placeholder="Enter your full name"
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    required
                   />
-
                 </div>
 
-                {/* Student ID */}
+                {/* STUDENT ID */}
                 <div className="col-12 col-md-6">
-
                   <label className="form-label fw-semibold">
-                    Student ID / Admission No. <span className="text-danger">*</span>
+                    Student ID / Admission No.
                   </label>
 
                   <input
                     type="text"
                     className="form-control"
-                    name="studentId"
-                    placeholder="e.g., CS2024001"
-                    value={formData.studentId}
-                    onChange={handleChange}
-                    required
+                    placeholder="Enter your student ID"
                   />
-
                 </div>
 
-                {/* Department */}
+                {/* DEPARTMENT */}
                 <div className="col-12 col-md-6">
+                  <label className="form-label fw-semibold">Department</label>
 
-                  <label className="form-label fw-semibold">
-                    Department <span className="text-danger">*</span>
-                  </label>
-
-                  <select
-                    className="form-select"
-                    name="department"
-                    value={formData.department}
-                    onChange={handleChange}
-                    required
-                  >
+                  <select className="form-select">
                     <option value="">Select department</option>
-                    <option value="CSE">Computer Science</option>
-                    <option value="ECE">Electronics</option>
-                    <option value="EEE">Electrical</option>
-                    <option value="ME">Mechanical</option>
-                    <option value="CE">Civil</option>
-                    <option value="Other">Other</option>
                   </select>
-
                 </div>
 
-                {/* Batch */}
+                {/* BATCH */}
                 <div className="col-12 col-md-6">
-
                   <label className="form-label fw-semibold">
-                    Batch / Academic Year <span className="text-danger">*</span>
+                    Batch / Academic Year
                   </label>
 
-                  <select
-                    className="form-select"
-                    name="batch"
-                    value={formData.batch}
-                    onChange={handleChange}
-                    required
-                  >
+                  <select className="form-select">
                     <option value="">Select batch</option>
-                    <option value="2022-2026">2022-2026</option>
-                    <option value="2023-2027">2023-2027</option>
-                    <option value="2024-2028">2024-2028</option>
-                    <option value="2025-2029">2025-2029</option>
-                    <option value="2026-2030">2026-2030</option>
                   </select>
-
                 </div>
 
-                {/* Semester */}
+                {/* SEMESTER */}
                 <div className="col-12 col-md-6">
+                  <label className="form-label fw-semibold">Semester</label>
 
-                  <label className="form-label fw-semibold">
-                    Semester <span className="text-danger">*</span>
-                  </label>
-
-                  <select
-                    className="form-select"
-                    name="semester"
-                    value={formData.semester}
-                    onChange={handleChange}
-                    required
-                  >
+                  <select className="form-select">
                     <option value="">Select semester</option>
-
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
-                      <option key={sem} value={sem}>
-                        Semester {sem}
-                      </option>
-                    ))}
-
                   </select>
-
                 </div>
 
-                {/* Email */}
+                {/* EMAIL */}
                 <div className="col-12 col-md-6">
-
-                  <label className="form-label fw-semibold">
-                    Email <span className="text-danger">*</span>
-                  </label>
+                  <label className="form-label fw-semibold">Email</label>
 
                   <input
                     type="email"
                     className="form-control"
-                    name="email"
                     placeholder="Enter your email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
                   />
-
                 </div>
 
-                {/* Phone */}
+                {/* PHONE */}
                 <div className="col-12">
-
-                  <label className="form-label fw-semibold">
-                    Phone Number <span className="text-danger">*</span>
-                  </label>
+                  <label className="form-label fw-semibold">Phone Number</label>
 
                   <input
                     type="tel"
                     className="form-control"
-                    name="phone"
                     placeholder="Enter your phone number"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    pattern="[0-9]{10}"
-                    title="Enter a valid 10-digit phone number"
-                    required
                   />
-
                 </div>
-
               </div>
 
-              {/* Success / Error Message */}
-              {message && (
-
-                <div className={`alert mt-3 mb-0 ${success ? 'alert-success' : 'alert-danger'}`}>
-                  {message}
-                </div>
-
-              )}
-
-              {/* Submit Button */}
+              {/* SUBMIT BUTTON - DESIGN ONLY */}
               <button
-                type="submit"
+                type="button"
                 className="submit-registration-btn w-100 mt-4"
-                disabled={submitting || success}
               >
                 <FaPaperPlane className="me-2" />
-
-                {submitting
-                  ? 'Submitting...'
-                  : success
-                    ? 'Application Submitted'
-                    : 'Submit Application'}
-
+                Submit Application
               </button>
-
             </form>
-
           </div>
-
         </div>
-
       )}
-
     </div>
-  )
+  );
 }
 
-export default EventDetails
+export default EventDetails;
