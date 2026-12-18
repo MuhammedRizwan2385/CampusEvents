@@ -1,5 +1,86 @@
+
 {
-  "events": [],
-  "registrations": [],
-  "users": []
+  "events": [
+    {
+      "id": "1",
+      "title": "Tech Fest 2026",
+      "category": "Technology",
+      "description": "An exciting technical festival featuring coding competitions, project exhibitions and technology workshops.",
+      "date": "2026-12-22",
+      "time": "10:00",
+      "venue": "College Auditorium",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+      "status": "published"
+    },
+    {
+      "id": "2",
+      "title": "Cultural Fiesta",
+      "category": "Cultural",
+      "description": "Celebrate creativity through music, dance, drama and cultural performances.",
+      "date": "2026-12-24",
+      "time": "09:30",
+      "venue": "Main Campus Ground",
+      "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30",
+      "status": "published"
+    },
+    {
+      "id": "3",
+      "title": "AI and Machine Learning Workshop",
+      "category": "Workshop",
+      "description": "A hands-on workshop introducing artificial intelligence and machine learning concepts.",
+      "date": "2026-12-27",
+      "time": "11:00",
+      "venue": "Computer Science Lab",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+      "status": "published"
+    },
+    {
+      "id": "4",
+      "title": "Inter College Football Tournament",
+      "category": "Sports",
+      "description": "An exciting football tournament featuring teams from different colleges.",
+      "date": "2026-12-29",
+      "time": "08:00",
+      "venue": "College Sports Ground",
+      "image": "https://images.unsplash.com/photo-1522778119026-d647f0596c20",
+      "status": "published"
+    },
+    {
+      "id": "5",
+      "title": "Web Development Bootcamp",
+      "category": "Workshop",
+      "description": "Learn modern web development concepts with practical sessions.",
+      "date": "2027-01-05",
+      "time": "10:30",
+      "venue": "Seminar Hall",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+      "status": "pending"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "1",
+      "eventId": "1",
+      "studentName": "Anjali Menon",
+      "email": "anjali@example.com",
+      "phone": "9876543210",
+      "status": "approved"
+    },
+    {
+      "id": "2",
+      "eventId": "1",
+      "studentName": "Arun Kumar",
+      "email": "arun@example.com",
+      "phone": "9876543211",
+      "status": "pending"
+    },
+    {
+      "id": "3",
+      "eventId": "2",
+      "studentName": "Meera Joseph",
+      "email": "meera@example.com",
+      "phone": "9876543212",
+      "status": "rejected"
+    }
+  ]
 }

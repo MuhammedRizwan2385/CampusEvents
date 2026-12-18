@@ -1,7 +1,10 @@
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import React from "react";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
+
+import { fetchEvents } from "../Redux/slice/eventSlice";
 
 import {
   FaSearch,
@@ -11,6 +14,20 @@ import {
 } from "react-icons/fa";
 
 function Events() {
+
+  // Redux dispatch
+  const dispatch = useDispatch();
+
+  // Get events from Redux store
+  const { events, loading, error } = useSelector(
+    (state) => state.events
+  );
+
+  // Fetch events when component loads
+  useEffect(() => {
+    dispatch(fetchEvents());
+  }, [dispatch]);
+
   return (
     <>
       <Header />
@@ -23,6 +40,7 @@ function Events() {
         }}
       >
         <div className="container">
+
           {/* Page Heading */}
           <div className="text-center mb-5">
             <span
@@ -49,8 +67,8 @@ function Events() {
                 maxWidth: "600px",
               }}
             >
-              Explore exciting campus events, connect with your community and
-              create unforgettable memories.
+              Explore exciting campus events, connect with your
+              community and create unforgettable memories.
             </p>
           </div>
 
@@ -112,79 +130,161 @@ function Events() {
 
           {/* Events Heading */}
           <div className="d-flex justify-content-between align-items-center mb-4">
-            <h4 className="fw-bold mb-0">Upcoming Events</h4>
+            <h4 className="fw-bold mb-0">
+              Upcoming Events
+            </h4>
 
             <span style={{ color: "var(--secondary-text)" }}>
-              Events
+              {events.length} Events
             </span>
           </div>
 
-          {/* Single Reusable Event Card */}
-          <div className="row g-4">
-            <div className="col-md-6 col-lg-4">
+          {/* Loading State */}
+          {loading && (
+            <div className="text-center py-5">
               <div
-                className="card h-100 border-0 shadow-sm overflow-hidden"
-                style={{
-                  backgroundColor: "var(--white)",
-                  borderRadius: "16px",
-                }}
+                className="spinner-border"
+                style={{ color: "var(--primary)" }}
+                role="status"
               >
+                <span className="visually-hidden">
+                  Loading...
+                </span>
+              </div>
+
+              <p className="mt-3">
+                Loading events...
+              </p>
+            </div>
+          )}
+
+          {/* Error State */}
+          {!loading && error && (
+            <div className="alert alert-danger text-center">
+              {error}
+            </div>
+          )}
+
+          {/* Empty State */}
+          {!loading && !error && events.length === 0 && (
+            <div className="text-center py-5">
+              <h5>No events available</h5>
+              <p style={{ color: "var(--secondary-text)" }}>
+                Check back later for upcoming events.
+              </p>
+            </div>
+          )}
+
+          {/* Events List */}
+          {!loading && !error && events.length > 0 && (
+            <div className="row g-4">
+
+              {events.map((event) => (
+
                 <div
-                  className="position-relative"
-                  style={{
-                    height: "210px",
-                    backgroundColor: "var(--light-purple)",
-                  }}
+                  className="col-md-6 col-lg-4"
+                  key={event.id}
                 >
-                  <div className="position-absolute top-0 start-0 m-3">
-                    <span
-                      className="badge px-3 py-2"
+                  <div
+                    className="card h-100 border-0 shadow-sm overflow-hidden"
+                    style={{
+                      backgroundColor: "var(--white)",
+                      borderRadius: "16px",
+                    }}
+                  >
+
+                    {/* Event Image */}
+                    <div
+                      className="position-relative"
                       style={{
-                        backgroundColor: "var(--primary)",
-                        color: "#FFFFFF",
+                        height: "210px",
+                        backgroundColor: "var(--light-purple)",
                       }}
                     >
-                      Category
-                    </span>
+                      {event.image && (
+                        <img
+                          src={event.image}
+                          alt={event.title}
+                          className="w-100 h-100"
+                          style={{ objectFit: "cover" }}
+                        />
+                      )}
+
+                      {/* Category Badge */}
+                      <div className="position-absolute top-0 start-0 m-3">
+                        <span
+                          className="badge px-3 py-2"
+                          style={{
+                            backgroundColor: "var(--primary)",
+                            color: "#FFFFFF",
+                          }}
+                        >
+                          {event.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Event Details */}
+                    <div className="card-body p-4">
+
+                      <h5 className="fw-bold mb-3">
+                        {event.title}
+                      </h5>
+
+                      <p
+                        className="small mb-3"
+                        style={{
+                          color: "var(--secondary-text)",
+                        }}
+                      >
+                        {event.description}
+                      </p>
+
+                      <div
+                        className="small mb-2 d-flex align-items-center gap-2"
+                        style={{
+                          color: "var(--secondary-text)",
+                        }}
+                      >
+                        <FaCalendarAlt
+                          style={{ color: "var(--primary)" }}
+                        />
+
+                        {event.date}
+                      </div>
+
+                      <div
+                        className="small mb-4 d-flex align-items-center gap-2"
+                        style={{
+                          color: "var(--secondary-text)",
+                        }}
+                      >
+                        <FaMapMarkerAlt
+                          style={{ color: "var(--primary)" }}
+                        />
+
+                        {event.venue}
+                      </div>
+
+                      <button
+                        className="btn w-100 rounded-pill fw-semibold text-white"
+                        style={{
+                          backgroundColor: "var(--primary)",
+                        }}
+                      >
+                        View Details
+                        <FaArrowRight className="ms-2" />
+                      </button>
+
+                    </div>
                   </div>
                 </div>
 
-                <div className="card-body p-4">
-                  <h5 className="fw-bold mb-3">Event Title</h5>
+              ))}
 
-                  <p
-                    className="small mb-3"
-                    style={{ color: "var(--secondary-text)" }}
-                  >
-                    Event description will be displayed here.
-                  </p>
-
-                  <div
-                    className="small mb-2 d-flex align-items-center gap-2"
-                    style={{ color: "var(--secondary-text)" }}
-                  >
-                    <FaCalendarAlt style={{ color: "var(--primary)" }} />
-                    Event Date
-                  </div>
-
-                  <div
-                    className="small mb-4 d-flex align-items-center gap-2"
-                    style={{ color: "var(--secondary-text)" }}
-                  >
-                    <FaMapMarkerAlt style={{ color: "var(--primary)" }} />
-                    Event Venue
-                  </div>
-
-                  <button
-                    className="btn w-100 rounded-pill fw-semibold text-white"
-                    style={{ backgroundColor: "var(--primary)" }}
-                  >
-                    View Details <FaArrowRight className="ms-2" />
-                  </button>
-                </div>
-              </div>
             </div>
-          </div>
+          )}
+
         </div>
       </div>
 
