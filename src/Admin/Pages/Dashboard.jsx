@@ -300,7 +300,7 @@ function Dashboard() {
 
                   <Button
                     as={Link}
-                    to="/admin/manage-events"
+                    to="/admin/manageevents"
                     variant="light"
                     className="w-100 text-start rounded-3 p-3 mb-2"
                   >
@@ -311,7 +311,7 @@ function Dashboard() {
 
                   <Button
                     as={Link}
-                    to="/admin/manage-registrations"
+                    to="/admin/manageregistrations"
                     variant="light"
                     className="w-100 text-start rounded-3 p-3"
                   >
