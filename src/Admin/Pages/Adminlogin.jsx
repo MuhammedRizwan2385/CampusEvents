@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { FaGraduationCap } from 'react-icons/fa';
 import { MdOutlineEmail } from 'react-icons/md';
 import { FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 
@@ -10,10 +10,12 @@ function Adminlogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log({ email, password });
+    navigate('/admin/dashboard');
   };
 
 
@@ -206,6 +208,7 @@ function Adminlogin() {
             {/* Submit Button */}
             <button
               type="submit"
+              onSubmit={handleSubmit}
               className="btn w-100 text-white"
               style={{
                 background: 'linear-gradient(90deg, #7C3AED 0%, #5B21B6 100%)',
@@ -216,7 +219,7 @@ function Adminlogin() {
                 border: 'none',
               }}
             >
-              <Link to={'/admin/dashboard'} style={{textDecoration:'none',color:'white'}}>Login</Link>
+              Login
             </button>
           </form>
         </div>

@@ -53,7 +53,6 @@ function Dashboard() {
 
             <div className="d-flex align-items-center gap-3">
               <button type="button"
-                onClick={toggleTheme}
                 className="btn rounded-circle border-0"
                 style={{ width: 42, height: 42, background: "var(--light-purple)", color: "var(--primary)" }}
                 aria-label="Toggle theme">
